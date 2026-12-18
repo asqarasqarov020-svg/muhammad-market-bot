@@ -3,7 +3,7 @@ import asyncio
 from aiogram import Bot, Dispatcher, F
 from aiogram.filters import CommandStart
 from aiogram.types import Message, ReplyKeyboardMarkup, KeyboardButton
-
+from aiohttp import web
 TOKEN = os.getenv("BOT_TOKEN")
 
 bot = Bot(token=TOKEN)
@@ -61,9 +61,23 @@ async def other(message: Message):
         "200 000 som va undan yuqori - bepul."
     )
 
+async def health(request):
+    return web.Response(text="Muhammad Market ishlayapti")
+
 async def main():
     if not TOKEN:
         raise ValueError("BOT_TOKEN sozlanmagan")
+
+    app = web.Application()
+    app.router.add_get("/", health)
+
+    runner = web.AppRunner(app)
+    await runner.setup()
+
+    port = int(os.environ.get("PORT", 10000))
+    site = web.TCPSite(runner, "0.0.0.0", port)
+    await site.start()
+
     await dp.start_polling(bot)
 
 if __name__ == "__main__":
