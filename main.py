@@ -66,5 +66,5 @@ async def main():
         raise ValueError("BOT_TOKEN sozlanmagan")
     await dp.start_polling(bot)
 
-if name == "main":
+if __name__ == "__main__":
     asyncio.run(main())
