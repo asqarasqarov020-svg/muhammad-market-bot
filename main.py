@@ -10,14 +10,13 @@ bot = Bot(token=TOKEN)
 dp = Dispatcher()
 
 menu = ReplyKeyboardMarkup(
-    keyboard=[
-        [KeyboardButton(text="🛒 Mahsulotlar")],
-        [KeyboardButton(text="📦 Buyurtma berish")],
-        [KeyboardButton(text="☎️ Aloqa")]
-    ],
-    resize_keyboard=True
+    keyboard=[
+        [KeyboardButton(text="🛒 Mahsulotlar")],
+        [KeyboardButton(text="📦 Buyurtma berish")],
+        [KeyboardButton(text="☎️ Aloqa")]
+    ],
+    resize_keyboard=True
 )
-
 products = {
     "🍞 Non": 4000,
     "🥛 Sut": 12000,
