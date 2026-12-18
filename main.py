@@ -56,7 +56,8 @@ async def contact(message: Message):
 async def other(message: Message):
     await message.answer(
         "Buyurtmangiz qabul qilindi!\n"
-        "200 000 somdan kam - yetkazib berish 10 000 som.\n"
+        "Yetkazib berish:\n"
+        "200 000 somdan kam - 10 000 som.\n"
         "200 000 som va undan yuqori - bepul."
     )
 
