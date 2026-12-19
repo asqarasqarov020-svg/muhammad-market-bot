@@ -43,7 +43,7 @@ async def show_products(message: Message):
 
 @dp.message(F.text == "Buyurtma berish")
 async def order(message: Message):
-pending_orders[message.from_user.id] = {"step": "order"}
+    pending_orders[message.from_user.id] = {"step": "order"}
     await message.answer(
         "Buyurtmangizni yozing.\n"
         "Masalan: Non 2 ta, Sut 1 ta."
