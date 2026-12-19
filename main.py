@@ -54,8 +54,13 @@ async def contact(message: Message):
 
 @dp.message()
 async def other(message: Message):
-    await message.answer(
-        "Buyurtmangiz qabul qilindi!\n"
+    await bot.send_message(ADMIN_ID,
+        f"YANGI BUYURTMA!\n"
+        f"Mijoz: {message.from_user.full_name}\n"
+        f"Telegram ID: {message.from_user.id}\n"
+        f"Buyurtma: {message.text}"
+                        )
+        await message.answer("Buyurtmangiz qabul qilindi!\n"
         "Yetkazib berish:\n"
         "200 000 somdan kam - 10 000 som.\n"
         "200 000 som va undan yuqori - bepul."
