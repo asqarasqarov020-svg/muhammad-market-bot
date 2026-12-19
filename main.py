@@ -5,7 +5,7 @@ from aiogram.filters import CommandStart
 from aiogram.types import Message, ReplyKeyboardMarkup, KeyboardButton
 from aiohttp import web
 TOKEN = os.getenv("BOT_TOKEN")
-
+ADMIN_ID = 1931021418
 bot = Bot(token=TOKEN)
 dp = Dispatcher()
 
