@@ -60,11 +60,12 @@ async def other(message: Message):
         f"Telegram ID: {message.from_user.id}\n"
         f"Buyurtma: {message.text}"
                         )
-        await message.answer("Buyurtmangiz qabul qilindi!\n"
+        await message.answer(
+        "Buyurtmangiz qabul qilindi!\n"
         "Yetkazib berish:\n"
-        "200 000 somdan kam - 10 000 som.\n"
-        "200 000 som va undan yuqori - bepul."
-    )
+        "200 000 so'mdan kam - 10 000 so'm.\n"
+        "200 000 so'm va undan yuqori - bepul."
+        )
 
 async def health(request):
     return web.Response(text="Muhammad Market ishlayapti")
