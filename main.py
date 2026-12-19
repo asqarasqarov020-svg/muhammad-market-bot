@@ -51,21 +51,22 @@ async def order(message: Message):
 @dp.message(F.text == "Aloqa")
 async def contact(message: Message):
     await message.answer("MUHAMMAD MARKET\nBuyurtmalar uchun shu yerga yozing.")
-
-@dp.message()
+    @dp.message()
 async def other(message: Message):
-    await bot.send_message(ADMIN_ID,
+    await bot.send_message(
+        ADMIN_ID,
         f"YANGI BUYURTMA!\n"
         f"Mijoz: {message.from_user.full_name}\n"
         f"Telegram ID: {message.from_user.id}\n"
         f"Buyurtma: {message.text}"
-                        )
-        await message.answer(
+    )
+
+    await message.answer(
         "Buyurtmangiz qabul qilindi!\n"
         "Yetkazib berish:\n"
         "200 000 so'mdan kam - 10 000 so'm.\n"
         "200 000 so'm va undan yuqori - bepul."
-        )
+    )
 
 async def health(request):
     return web.Response(text="Muhammad Market ishlayapti")
