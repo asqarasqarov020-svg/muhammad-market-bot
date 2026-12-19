@@ -51,7 +51,7 @@ async def order(message: Message):
 @dp.message(F.text == "Aloqa")
 async def contact(message: Message):
     await message.answer("MUHAMMAD MARKET\nBuyurtmalar uchun shu yerga yozing.")
-    @dp.message()
+@dp.message()
 async def other(message: Message):
     await bot.send_message(
         ADMIN_ID,
