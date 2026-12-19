@@ -54,20 +54,43 @@ async def contact(message: Message):
     await message.answer("MUHAMMAD MARKET\nBuyurtmalar uchun shu yerga yozing.")
 @dp.message()
 async def other(message: Message):
-    await bot.send_message(
-        ADMIN_ID,
-        f"YANGI BUYURTMA!\n"
-        f"Mijoz: {message.from_user.full_name}\n"
-        f"Telegram ID: {message.from_user.id}\n"
-        f"Buyurtma: {message.text}"
-    )
+    user_id = message.from_user.id
+    data = pending_orders.get(user_id)
 
-    await message.answer(
-        "Buyurtmangiz qabul qilindi!\n"
-        "Yetkazib berish:\n"
-        "200 000 so'mdan kam - 10 000 so'm.\n"
-        "200 000 so'm va undan yuqori - bepul."
-    )
+    if not data:
+        return
+
+    if data["step"] == "order":
+        data["order"] = message.text
+        data["step"] = "phone"
+        await message.answer("Telefon raqamingizni yozing:")
+        
+    elif data["step"] == "phone":
+        data["phone"] = message.text
+        data["step"] = "address"
+        await message.answer("Yetkazib berish manzilingizni yozing:")
+
+    elif data["step"] == "address":
+        data["address"] = message.text
+
+        await bot.send_message(
+            ADMIN_ID,
+            f"YANGI BUYURTMA!\n"
+            f"Mijoz: {message.from_user.full_name}\n"
+            f"Telegram ID: {user_id}\n"
+            f"Buyurtma: {data['order']}\n"
+            f"Telefon: {data['phone']}\n"
+            f"Manzil: {data['address']}"
+        )
+
+        del pending_orders[user_id]
+
+        await message.answer(
+            "Buyurtmangiz qabul qilindi!\n"
+            "Yetkazib berish:\n"
+            "200 000 so'mdan kam - 10 000 so'm.\n"
+            "200 000 so'm va undan yuqori - bepul."
+        )
 
 async def health(request):
     return web.Response(text="Muhammad Market ishlayapti")
