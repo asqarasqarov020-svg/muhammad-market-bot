@@ -68,10 +68,19 @@ async def other(message: Message):
     elif data["step"] == "phone":
         data["phone"] = message.text
         data["step"] = "address"
-        await message.answer("Yetkazib berish manzilingizni yozing:")
+        await message.answer(
+    "Yetkazib berish manzilingizni yuboring.\n"
+    "1. Lokatsiya yuboring.\n"
+    "2. Yoki ko'cha va uy raqamingizni yozing."
+        )
 
     elif data["step"] == "address":
-        data["address"] = message.text
+        if message.location:
+    lat = message.location.latitude
+    lon = message.location.longitude
+    data["address"] = f"Lokatsiya: https://maps.google.com/?q={lat},{lon}"
+        else:
+    data["address"] = message.text
 
         await bot.send_message(
             ADMIN_ID,
