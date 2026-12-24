@@ -80,7 +80,7 @@ async def other(message: Message):
         lon = message.location.longitude
         data["address"] = f"Lokatsiya: https://maps.google.com/?q={lat},{lon}"
         else:
-    data["address"] = message.text
+        data["address"] = message.text
 
         await bot.send_message(
             ADMIN_ID,
