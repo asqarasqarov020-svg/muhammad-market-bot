@@ -74,13 +74,13 @@ async def other(message: Message):
     "2. Yoki ko'cha va uy raqamingizni yozing."
         )
 
-    elif data["step"] == "address":
+        elif data["step"] == "address":
         if message.location:
-        lat = message.location.latitude
-        lon = message.location.longitude
-        data["address"] = f"Lokatsiya: https://maps.google.com/?q={lat},{lon}"
+            lat = message.location.latitude
+            lon = message.location.longitude
+            data["address"] = f"Lokatsiya: https://maps.google.com/?q={lat},{lon}"
         else:
-        data["address"] = message.text
+                data["address"] = message.text
 
         await bot.send_message(
             ADMIN_ID,
