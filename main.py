@@ -76,9 +76,9 @@ async def other(message: Message):
 
     elif data["step"] == "address":
         if message.location:
-    lat = message.location.latitude
-    lon = message.location.longitude
-    data["address"] = f"Lokatsiya: https://maps.google.com/?q={lat},{lon}"
+        lat = message.location.latitude
+        lon = message.location.longitude
+        data["address"] = f"Lokatsiya: https://maps.google.com/?q={lat},{lon}"
         else:
     data["address"] = message.text
 
